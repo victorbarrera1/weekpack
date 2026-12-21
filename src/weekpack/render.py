@@ -104,7 +104,7 @@ def brief(days: list[Day], tz: ZoneInfo, private: bool = False, ampm: bool = Fal
     lines = [
         f"# My week: {day_label(first, 'en')} to {day_label(last, 'en')} ({tz.key})",
         "",
-        f"- Meetings: {hours(total_busy)} across {sum(1 for d in days for e in d.events if e.busy)} events; "
+        f"- Meetings: {hours(total_busy)} across {sum(1 for d in days for e in d.events if e.busy and not e.all_day)} events; "
         f"free in working hours: {hours(total_free)}.",
         f"- Busiest day: {day_label(worst.day, 'en')} ({hours(worst.meeting_minutes)} in meetings).",
         f"- Longest free block: {day_label(best.day, 'en')}, {hours(best.longest_free())}.",
