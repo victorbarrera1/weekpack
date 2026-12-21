@@ -41,12 +41,24 @@ def calendar() -> Calendar:
     cal.add("version", "2.0")
     cal.add("x-wr-calname", "Work")
     # daily standup 9:30-9:45 on weekdays, skipped on Wednesday
-    standup = event("Standup", at(0, 9, 30), at(0, 9, 45), rrule={"freq": "weekly", "byday": ["MO", "TU", "WE", "TH", "FR"]})
+    standup = event(
+        "Standup",
+        at(0, 9, 30),
+        at(0, 9, 45),
+        rrule={"freq": "weekly", "byday": ["MO", "TU", "WE", "TH", "FR"]},
+    )
     standup.add("exdate", at(2, 9, 30))
     cal.add_component(standup)
     # Monday: three meetings back to back, 10-11, 11-12, 12-13
     for i, name in enumerate(["Design review", "Budget", "Hiring sync"]):
-        cal.add_component(event(name, at(0, 10 + i), at(0, 11 + i), attendees=[("me@x.com", "ACCEPTED"), ("a@x.com", "ACCEPTED")]))
+        cal.add_component(
+            event(
+                name,
+                at(0, 10 + i),
+                at(0, 11 + i),
+                attendees=[("me@x.com", "ACCEPTED"), ("a@x.com", "ACCEPTED")],
+            )
+        )
     # Tuesday: two meetings that overlap
     cal.add_component(event("Client call", at(1, 14), at(1, 15)))
     cal.add_component(event("1:1 with Ana", at(1, 14, 30), at(1, 15, 30)))
