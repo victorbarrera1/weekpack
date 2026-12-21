@@ -1,0 +1,197 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//weekpack example//
+X-WR-CALNAME:Work
+BEGIN:VEVENT
+SUMMARY:Standup
+DTSTART;TZID=America/Santiago:20270104T093000
+DTEND;TZID=America/Santiago:20270104T094500
+UID:Standup-202701040930@example.com
+RRULE:FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR
+EXDATE;TZID=America/Santiago:20270108T093000
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+ATTENDEE:mailto:person2@example.com
+ATTENDEE:mailto:person3@example.com
+ATTENDEE:mailto:person4@example.com
+ATTENDEE:mailto:person5@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Roadmap review
+DTSTART;TZID=America/Santiago:20270104T100000
+DTEND;TZID=America/Santiago:20270104T113000
+UID:Roadmap review-202701041000@example.com
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+ATTENDEE:mailto:person2@example.com
+ATTENDEE:mailto:person3@example.com
+ATTENDEE:mailto:person4@example.com
+ATTENDEE:mailto:person5@example.com
+ATTENDEE:mailto:person6@example.com
+ATTENDEE:mailto:person7@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Pricing workshop
+DTSTART;TZID=America/Santiago:20270104T113000
+DTEND;TZID=America/Santiago:20270104T123000
+UID:Pricing workshop-202701041130@example.com
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+ATTENDEE:mailto:person2@example.com
+ATTENDEE:mailto:person3@example.com
+ATTENDEE:mailto:person4@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Lunch with Ana
+DTSTART;TZID=America/Santiago:20270104T130000
+DTEND;TZID=America/Santiago:20270104T140000
+UID:Lunch with Ana-202701041300@example.com
+ATTENDEE:mailto:person0@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Client call: Acme
+DTSTART;TZID=America/Santiago:20270105T110000
+DTEND;TZID=America/Santiago:20270105T120000
+UID:Client call: Acme-202701051100@example.com
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+ATTENDEE:mailto:person2@example.com
+ATTENDEE:mailto:person3@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Hiring: frontend interview
+DTSTART;TZID=America/Santiago:20270105T113000
+DTEND;TZID=America/Santiago:20270105T121500
+UID:Hiring: frontend interview-202701051130@example.com
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Sync with Madrid team
+DTSTART;TZID=Europe/Madrid:20270105T170000
+DTEND;TZID=Europe/Madrid:20270105T180000
+UID:Sync with Madrid team-202701051700@example.com
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+ATTENDEE:mailto:person2@example.com
+ATTENDEE:mailto:person3@example.com
+ATTENDEE:mailto:person4@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:1:1 with Ben
+DTSTART;TZID=America/Santiago:20270106T150000
+DTEND;TZID=America/Santiago:20270106T153000
+UID:1:1 with Ben-202701061500@example.com
+ATTENDEE:mailto:person0@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:All hands
+DTSTART;TZID=America/Santiago:20270106T160000
+DTEND;TZID=America/Santiago:20270106T170000
+UID:All hands-202701061600@example.com
+ATTENDEE;PARTSTAT=DECLINED:mailto:sam@northwind.dev
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+ATTENDEE:mailto:person2@example.com
+ATTENDEE:mailto:person3@example.com
+ATTENDEE:mailto:person4@example.com
+ATTENDEE:mailto:person5@example.com
+ATTENDEE:mailto:person6@example.com
+ATTENDEE:mailto:person7@example.com
+ATTENDEE:mailto:person8@example.com
+ATTENDEE:mailto:person9@example.com
+ATTENDEE:mailto:person10@example.com
+ATTENDEE:mailto:person11@example.com
+ATTENDEE:mailto:person12@example.com
+ATTENDEE:mailto:person13@example.com
+ATTENDEE:mailto:person14@example.com
+ATTENDEE:mailto:person15@example.com
+ATTENDEE:mailto:person16@example.com
+ATTENDEE:mailto:person17@example.com
+ATTENDEE:mailto:person18@example.com
+ATTENDEE:mailto:person19@example.com
+ATTENDEE:mailto:person20@example.com
+ATTENDEE:mailto:person21@example.com
+ATTENDEE:mailto:person22@example.com
+ATTENDEE:mailto:person23@example.com
+ATTENDEE:mailto:person24@example.com
+ATTENDEE:mailto:person25@example.com
+ATTENDEE:mailto:person26@example.com
+ATTENDEE:mailto:person27@example.com
+ATTENDEE:mailto:person28@example.com
+ATTENDEE:mailto:person29@example.com
+ATTENDEE:mailto:person30@example.com
+ATTENDEE:mailto:person31@example.com
+ATTENDEE:mailto:person32@example.com
+ATTENDEE:mailto:person33@example.com
+ATTENDEE:mailto:person34@example.com
+ATTENDEE:mailto:person35@example.com
+ATTENDEE:mailto:person36@example.com
+ATTENDEE:mailto:person37@example.com
+ATTENDEE:mailto:person38@example.com
+ATTENDEE:mailto:person39@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Board prep
+DTSTART;TZID=America/Santiago:20270107T094500
+DTEND;TZID=America/Santiago:20270107T104500
+UID:Board prep-202701070945@example.com
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+ATTENDEE:mailto:person2@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Board meeting
+DTSTART;TZID=America/Santiago:20270107T104500
+DTEND;TZID=America/Santiago:20270107T124500
+UID:Board meeting-202701071045@example.com
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+ATTENDEE:mailto:person2@example.com
+ATTENDEE:mailto:person3@example.com
+ATTENDEE:mailto:person4@example.com
+ATTENDEE:mailto:person5@example.com
+ATTENDEE:mailto:person6@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Board follow-ups
+DTSTART;TZID=America/Santiago:20270107T124500
+DTEND;TZID=America/Santiago:20270107T133000
+UID:Board follow-ups-202701071245@example.com
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+ATTENDEE:mailto:person2@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Demo day
+DTSTART;TZID=America/Santiago:20270107T160000
+DTEND;TZID=America/Santiago:20270107T180000
+UID:Demo day-202701071600@example.com
+ATTENDEE:mailto:person0@example.com
+ATTENDEE:mailto:person1@example.com
+ATTENDEE:mailto:person2@example.com
+ATTENDEE:mailto:person3@example.com
+ATTENDEE:mailto:person4@example.com
+ATTENDEE:mailto:person5@example.com
+ATTENDEE:mailto:person6@example.com
+ATTENDEE:mailto:person7@example.com
+ATTENDEE:mailto:person8@example.com
+ATTENDEE:mailto:person9@example.com
+ATTENDEE:mailto:person10@example.com
+ATTENDEE:mailto:person11@example.com
+ATTENDEE:mailto:person12@example.com
+ATTENDEE:mailto:person13@example.com
+ATTENDEE:mailto:person14@example.com
+ATTENDEE:mailto:person15@example.com
+ATTENDEE:mailto:person16@example.com
+ATTENDEE:mailto:person17@example.com
+ATTENDEE:mailto:person18@example.com
+ATTENDEE:mailto:person19@example.com
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Company holiday
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+UID:Company holiday-202701080000@example.com
+END:VEVENT
+END:VCALENDAR
