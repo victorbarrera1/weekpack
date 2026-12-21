@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weekpack"
+version = "0.1.0.dev0"
+description = "Turn your .ics calendar into availability you can paste in an email and a week brief your AI assistant can plan with."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Victor Barrera" }]
+keywords = ["calendar", "ics", "icalendar", "availability", "scheduling", "productivity", "llm", "google-calendar", "outlook"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business",
+  "Topic :: Office/Business :: Scheduling",
+]
+dependencies = ["icalendar>=5.0", "recurring-ical-events>=2.1", "tzdata; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+weekpack = "weekpack.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/victorbarrera1/weekpack"
+Issues = "https://github.com/victorbarrera1/weekpack/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = ["E501"]  # long regexes; ruff format keeps code lines short
