@@ -111,7 +111,7 @@ def brief(days: list[Day], tz: ZoneInfo, private: bool = False, ampm: bool = Fal
     ]
     clashes = sum(len(d.clashes) for d in days)
     if clashes:
-        lines.append(f"- Clashes: {clashes} pairs of overlapping meetings.")
+        lines.append(f"- Clashes: {clashes} {'pair' if clashes == 1 else 'pairs'} of overlapping meetings.")
     runs = sum(len(d.back_to_back) for d in days)
     if runs:
         lines.append(f"- Back-to-back runs of 3 or more meetings: {runs}.")
