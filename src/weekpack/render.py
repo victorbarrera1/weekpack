@@ -111,7 +111,7 @@ def brief(days: list[Day], tz: ZoneInfo, private: bool = False, ampm: bool = Fal
     ]
     clashes = sum(len(d.clashes) for d in days)
     if clashes:
-        lines.append(f"- Clashes: {clashes} pairs of overlapping meetings.")
+        lines.append(f"- Clashes: {clashes} {'pair' if clashes == 1 else 'pairs'} of overlapping meetings.")
     runs = sum(len(d.back_to_back) for d in days)
     if runs:
         lines.append(f"- Back-to-back runs of 3 or more meetings: {runs}.")
@@ -121,7 +121,8 @@ def brief(days: list[Day], tz: ZoneInfo, private: bool = False, ampm: bool = Fal
             f"## {day_label(day.day, 'en')}: {hours(day.meeting_minutes)} meetings, longest free {hours(day.longest_free())}",
         ]
         for event in day.all_day:
-            lines.append(f"- all day: {'(busy)' if private else event.title}")
+            mark = "" if event.busy else " (shown as free)"
+            lines.append(f"- all day: {'busy' if private else event.title}{mark}")
         for event in [e for e in day.events if not e.all_day]:
             title = "busy" if private else event.title
             notes = []

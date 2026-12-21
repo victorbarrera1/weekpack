@@ -26,7 +26,7 @@ def test_declined_free_and_cancelled(ics):
     assert found["All hands"].declined and not found["All hands"].busy
     assert not found["Focus (optional)"].busy
     assert "Retro" not in found
-    assert found["Team offsite"].all_day and not found["Team offsite"].busy
+    assert found["Team offsite"].all_day and found["Team offsite"].busy  # not marked free
 
 
 def test_declined_needs_me(ics):

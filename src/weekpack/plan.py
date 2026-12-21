@@ -78,8 +78,8 @@ def build(
         day_start = datetime.combine(day, time.min, tzinfo=tz)
         touching = [e for e in events if e.start < day_start + timedelta(days=1) and e.end > day_start]
         current = Day(day, begin, finish, touching)
-        timed = [e for e in touching if e.busy]
-        spans = []
+        timed = [e for e in touching if e.busy and not e.all_day]
+        spans = [(begin, finish) for e in touching if e.busy and e.all_day]  # a holiday blocks the day
         for e in timed:
             a, b = (
                 max(e.start - timedelta(minutes=buffer), begin),
