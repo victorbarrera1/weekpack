@@ -121,7 +121,8 @@ def brief(days: list[Day], tz: ZoneInfo, private: bool = False, ampm: bool = Fal
             f"## {day_label(day.day, 'en')}: {hours(day.meeting_minutes)} meetings, longest free {hours(day.longest_free())}",
         ]
         for event in day.all_day:
-            lines.append(f"- all day: {'(busy)' if private else event.title}")
+            mark = "" if event.busy else " (shown as free)"
+            lines.append(f"- all day: {'busy' if private else event.title}{mark}")
         for event in [e for e in day.events if not e.all_day]:
             title = "busy" if private else event.title
             notes = []
