@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "weekpack"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Turn your .ics calendar into availability you can paste in an email and a week brief your AI assistant can plan with."
 readme = "README.md"
 requires-python = ">=3.10"

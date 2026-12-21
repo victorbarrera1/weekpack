@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-21
+
 ### Added
 
 - `weekpack free`: free slots in working hours, as text for an email or chat, in English or Spanish, with 12-hour clocks, a second time zone, a minimum slot length and a buffer around meetings.
