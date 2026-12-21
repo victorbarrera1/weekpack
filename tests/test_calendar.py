@@ -41,7 +41,9 @@ def test_attendees_and_calendar_name(ics):
 
 def test_bad_file(tmp_path):
     path = tmp_path / "bad.ics"
-    path.write_text("BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20260101T100000Z\nFREEBUSY:20260101T100000Z/20250101T100000Z\nEND:VEVENT\nEND:VCALENDAR\n")
+    path.write_text(
+        "BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20260101T100000Z\nFREEBUSY:20260101T100000Z/20250101T100000Z\nEND:VEVENT\nEND:VCALENDAR\n"
+    )
     with pytest.raises(CalendarError):
         load([str(path)], MONDAY, MONDAY + timedelta(days=1), SCL)
 

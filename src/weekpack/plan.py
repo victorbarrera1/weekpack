@@ -81,12 +81,17 @@ def build(
         timed = [e for e in touching if e.busy]
         spans = []
         for e in timed:
-            a, b = max(e.start - timedelta(minutes=buffer), begin), min(e.end + timedelta(minutes=buffer), finish)
+            a, b = (
+                max(e.start - timedelta(minutes=buffer), begin),
+                min(e.end + timedelta(minutes=buffer), finish),
+            )
             if a < b:
                 spans.append((a, b))
             if e.end <= begin or e.start >= finish:
                 current.outside.append(e)
-        current.busy = _merge([(max(e.start, begin), min(e.end, finish)) for e in timed if e.start < finish and e.end > begin])
+        current.busy = _merge(
+            [(max(e.start, begin), min(e.end, finish)) for e in timed if e.start < finish and e.end > begin]
+        )
         blocked = _merge(spans)
         cursor = begin if now is None or now < begin else max(begin, _round_up(now, 15))
         for a, b in blocked:
