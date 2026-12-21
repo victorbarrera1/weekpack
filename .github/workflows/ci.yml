@@ -1,0 +1,43 @@
+name: ci
+
+# Runs only when started by hand (Actions > ci > Run workflow), to save GitHub Actions minutes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - run: ruff check . && ruff format --check .
+        if: matrix.python == '3.13'
+
+  example:
+    name: week example
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install .
+      - name: Friday is a holiday, so it is not offered
+        working-directory: examples/week
+        run: |
+          weekpack free work.ics --from 2027-01-04 --tz America/Santiago --me sam@northwind.dev > free.txt
+          cat free.txt
+          grep -q "Thu Jan 7: 9:00–9:30 or 13:30–16:00" free.txt
+          ! grep -q "Fri Jan 8" free.txt
