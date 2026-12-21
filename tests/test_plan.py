@@ -38,9 +38,10 @@ def test_declined_and_free_events_leave_time_free(ics):
     assert [(hm(a), hm(b)) for a, b in wednesday.free] == [("09:00", "18:00")]
 
 
-def test_all_day_event_listed_but_not_busy(ics):
+def test_all_day_event_blocks_the_day(ics):
     thursday = days(ics)[3]
     assert [e.title for e in thursday.all_day] == ["Team offsite"]
+    assert thursday.free == [] and thursday.meeting_minutes == 15  # only the standup counts as a meeting
 
 
 def test_min_slot_buffer_and_hours(ics):

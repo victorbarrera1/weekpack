@@ -130,13 +130,18 @@ def load(
                     declined = status == "DECLINED"
                     tentative = status == "TENTATIVE"
             transparent = str(component.get("TRANSP", "OPAQUE")).upper() == "TRANSPARENT"
+            outlook_free = str(component.get("X-MICROSOFT-CDO-BUSYSTATUS", "")).upper() in (
+                "FREE",
+                "WORKINGELSEWHERE",
+            )
             events.append(
                 Event(
                     title=str(component.get("SUMMARY", "") or "(no title)").strip(),
                     start=begin,
                     end=max(finish, begin),
                     all_day=all_day,
-                    busy=not transparent and not all_day and not declined,
+                    # all-day events count as busy only when not marked free (holidays, time off)
+                    busy=not transparent and not declined and not (all_day and outlook_free),
                     attendees=len(attendees),
                     organizer=str(component.get("ORGANIZER", "") or "").lower().removeprefix("mailto:"),
                     location=str(component.get("LOCATION", "") or "").strip(),
